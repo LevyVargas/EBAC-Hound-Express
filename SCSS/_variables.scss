@@ -1,0 +1,11 @@
+$mainColor: #091E3F;
+$secondariColor: #6AC6DE;
+$whiteColor: #ffffff;
+$fontFamily: 'Open Sans', sans-serif;
+
+@mixin flexbox ($direction, $justify, $align){
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+}

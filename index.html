@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.css" integrity="sha512-IJEbgDEF7OeKJRa0MY2PApnyJHRIsgzCveek4ec8VWQ+7KG3ZSKVNYa5xP/Gh0hVP0Mwb+gBsk+GwR3JQGhQNg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="SCSS/main.css">
+    <script src="JS/script.js" defer></script>
+    <title>Hound Express</title>
+</head>
+<body>
+    <header class="header">
+        <section class="header__section">
+            <div class="header__content">
+                <div class="header__logo-container">
+                    <img class="header__logo" src="IMG/logo-Hound_Express-bg-white.png" alt="Inicio">
+                </div>
+                <div class="header__contact-group">
+                        <div class="header__contact">
+                            <span class="header__contact-title">MX</span>
+                            <a class="header__contact-text">+52(55) 4000 1920</a>
+                        </div>
+                        <div class="header__contact">
+                            <span class="header__contact-title">USA</span>
+                            <a class="header__contact-text">+1(956) 568 3443</a>
+                        </div>
+                </div>
+                <div class="header__language">
+                    <a>Idioma▾</a>
+                </div>
+            </div>
+        </section>
+        <section class="nav">
+            <nav class="nav__menu">
+                <div class="nav__group--primary">
+                    <ul class="nav__list">
+                        <a href="index.html" class="nav__item">Inicio</a>
+                        <a href="registro-guias.html" class="nav__item">Registro de Guías</a>
+                        <a href="estado-general.html" class="nav__item">Estado General</a>
+                        <a href="lista-guias.html" class="nav__item">Lista de Guías</a>
+                    </ul>
+                </div>
+                <div class="nav__group--secondary">
+                    <ul class="nav__list">
+                        <a href="" class="nav__item">Buscar Guías</a>
+                        <a href="" class="nav__item" style="background-color: #6AC6DE;;">Historial de Guías</a>
+                    </ul>
+                </div>
+                <div class="">
+                    <input type="checkbox" id="toggle-submenu" class="menu__checkbox">
+                        <ul class="menu__list">                    
+                            <li class="menu__item menu__item--has-submenu">
+                            <label for="toggle-submenu" class="menu__link"><img src="IMG/menu.svg" alt="" class="menu__img"></label>
+                            <ul class="submenu">
+                                <li><a href="index.html" class="nav__item">Inicio</a></li>
+                                <li><a href="registro-guias.html" class="nav__item">Registro de Guías</a></li>
+                                <li><a href="estado-general.html" class="nav__item">Estado General</a></li>
+                                <li><a href="lista-guias.html" class="nav__item">Lista de Guías</a></li>
+                            </ul>
+                            </li>
+                        </ul>
+                </div>
+            </nav>
+        </section>
+    </header>
+    <main class="main">
+        <section class="carousel">
+            <div class="carousel__image">
+                 <img src="https://www.hound-express.com/images/carrusel/pista-de-aviones.png" class="carousel__runway">
+                <div class="carousel__cover">
+                    <div class="carousel__content">
+                        <div class="carousel__title">
+                            <h2>Expertos en logística y comercio <br> internacional en México y el mundo </h2>
+                        </div>
+                        <div class="carousel__subtitle">
+                            <h2>Usamos tecnología de última generación para que tengas el control de tu operación en tiempo real.</h2>
+                        </div>
+                    </div>
+                </div>
+                <img src="https://www.hound-express.com/images/carrusel/avion-home.png" class="carousel__plane">
+            </div>
+        </section>
+        <section class="description">
+            <div class="description__container">
+                <div class="description__info">
+                    <h2 class="description__title">"Más rápido. Más lejos. Siempre a tiempo."</h2>
+                    <p class="description__text"> Usa nuestro sistema e intégrate a él.</p>
+                    <ul class="description__list">
+                        <li type="disc">Centraliza tus procesos.</li>
+                        <li type="disc">Aumenta tu productividad.</li>
+                        <li type="disc">Monitorea en todo momento tus operaciones.</li>
+                    </ul>
+                    <div class="button__info">	
+                        <a>
+                            <button type="button" class="button">
+                                <p class="button__text">Portal del cliente</p>
+                            </button>
+                        </a>
+                    </div>
+                </div>
+                <div class="description__image">
+                    <img src="https://www.hound-express.com/images/Animacion-beneficios-sistema-v2.gif" alt="img" style="width: 100%;">
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <section class="footer__section">
+            <div class="footer__content">
+                <div class="footer__links">
+                    <div class="">
+                        <a class="footer__link">Copyright © 2025 Hound Express. Todos los derechos reservados.</a>
+                    </div>
+                    <div class="">
+                        <a class="footer__link" target="_blank" href="terminos.html">Términos y condiciones</a>
+                    </div>
+                    <div class="">
+                        <a class="footer__link" target="_blank" href="privacidad.html">Política de privacidad</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </footer>
+</body>
+</html>
+        

@@ -1,0 +1,735 @@
+
+/* General */
+
+html {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: $fontFamily;
+    display: grid; 
+    grid-template-rows: repeat(3, auto); 
+    // gap: 0.625rem; 
+}
+
+/* Header */
+
+header {
+    @include flexbox(column, center, center);
+    grid-column: 1/3;
+    height: auto;
+
+    .header__section {
+        @include flexbox(row, center, center);
+        width: 58%;
+        height: auto;
+        padding-top: 1.25rem;
+
+        @include phones {
+            @include flexbox(column, center, center);
+        }
+
+        .header__content {
+            @include flexbox(row, center, center);
+            width: 100%;
+            min-width: 53.625rem;
+
+            @include phones {
+                @include flexbox(column, center, center);
+                gap: 1.5rem;
+            }
+
+            .header__logo-container {
+                width: 100%;
+
+                @include phones {
+                    text-align: center;
+                }
+
+                .header__logo {
+                    max-width: 14.8125rem;
+
+                    @include phones {
+                        max-width: 35rem;
+                    }
+
+                }
+
+            }
+
+            .header__contact-group {
+                @include flexbox(row, flex-end, center);
+                width: 100%;
+
+                @include phones {
+                    @include flexbox(row, center, center);
+                    gap: 6.875rem;
+                }
+
+                .header__contact-numbers {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 6.875rem;
+                }
+
+                .header__contact {
+                    width: 100%; 
+                    min-width: 10rem;
+
+                    @include phones {
+                        width: 17rem; 
+                    }
+
+                    .header__contact-title{
+                        font-size: 0.875rem;
+                        font-weight: 700;
+                        line-height: 1.375rem;
+                        letter-spacing: 0.0125rem; 
+                        color: $mainColor;
+
+                        @include phones {
+                            font-size: 1.6rem;
+                            flex-wrap: nowrap;
+                        }
+
+                    }
+
+                    .header__contact-text {
+                        font-size: 0.875rem;
+                        font-weight: 400;
+                        line-height: 1.375rem;
+                        letter-spacing: 0.0125rem;
+                        color: $secondariColor;
+
+                        @include phones {
+                            font-size: 1.6rem;
+                            flex-wrap: nowrap;
+                        }
+
+                    }
+
+                }
+
+            }
+
+            .header__language {
+                font-size: 0.875rem;
+                font-weight: 500;
+                line-height: 1.375rem;
+                letter-spacing: 0.0125rem; 
+                color: $mainColor;
+                
+                @include phones {
+                    width: 100%; 
+                    height: auto;  
+                    display: flex; 
+                    flex-direction: column; 
+                    align-items: center; 
+                    padding: 2rem 0 1rem 0;
+                    font-size: 1.8rem;
+                    // background-color: aqua;
+                }
+
+            }
+
+        }
+
+    }
+
+    /* Navigation panel */
+
+    .nav {
+        @include flexbox(row, center, center);
+        width: 100%;
+        height: auto; 
+
+        .nav__menu {
+            @include flexbox(row, center, center);
+            width: 58%;
+            min-width: 53.625rem;
+            font-size: 0.9rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.375rem;
+            letter-spacing: 0.0125rem;
+            color: $whiteColor;
+            background: $mainColor;
+            white-space: nowrap;
+
+            @include phones {
+                height: 9rem;
+                justify-content: left;
+            }
+
+            .nav__group--primary {
+                width: 100%;
+                height: 100%;
+
+                .nav__list {
+                    @include flexbox(row, flex-start, center);
+                    width: 100%;
+                    list-style: none;
+                }
+
+                @include phones {
+                    display: none;
+                }
+
+            }
+
+            .nav__item {
+                @include flexbox(row, center, center);
+                width: auto;
+                height: 100%;
+                padding: 0.9375rem 1.5625rem;
+                text-decoration: none;
+                cursor: pointer;
+                color: $whiteColor;
+
+                @include phones {
+                    font-size: 2.5rem;
+                    justify-content: left;
+                    padding: 3rem 1rem;
+
+                }
+
+            }
+
+            .nav__group--secondary {
+                width: 50%;
+                height: 100%;
+
+                .nav__list {
+                    @include flexbox(row, flex-end, center);
+                    width: 100%;
+                    list-style: none;
+                }
+
+                @include phones {
+                    display: none;
+                }
+
+            }
+
+            .menu__checkbox {
+                display: none;
+            }
+
+            .menu__list {
+                list-style: none;
+                display: none;
+                flex-direction: column;
+                padding: 0;
+                margin: 0;
+
+                @include phones {
+                    display: flex;
+                    padding-left: 4rem;
+                }
+
+            }
+
+            .menu__item {
+                position: relative;
+            }
+
+            .menu__link {
+                display: block;
+                padding: 0.75rem 1rem;
+                background-color: $mainColor;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .menu__img {
+
+                @include phones {
+                width: 4rem;
+                }
+
+            }
+
+            .submenu {
+                // width: 100%;
+                display: none;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                left: -3rem;
+                background-color: #fff;
+                border: 0px solid $mainColor;
+                position: absolute;
+                z-index: 1;
+                width: 51.6rem;
+            }
+
+            .menu__checkbox:checked ~ .menu__list .menu__item--has-submenu .submenu {
+                display: block;
+            }
+
+
+            .submenu li a {
+                display: block;
+                padding: 0.75rem 1rem;
+                background-color: $mainColor;
+                text-decoration: none;
+            }
+
+        }
+
+    }
+
+}
+
+/* Main */
+
+main {
+    padding: 3rem 0;
+    grid-column: 1/3;
+
+    .carousel {
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+
+        @include phones {
+            height: 93rem;
+            overflow: visible;
+        }
+
+        .carousel__image {
+            width: 100%;
+            height: 26.5rem;
+            margin-bottom: 2.1875rem;
+            // background-repeat: no-repeat; 
+            // background-size: cover; 
+            // background-position: center;
+            // background-image: url('https://www.hound-express.com/images/carrusel/pista-de-aviones.png'); 
+
+            @include phones {
+                height: 93rem;
+            }
+
+            .carousel__runway {
+                width: 100%;
+                height: 90%;
+                position: absolute;
+                object-fit: cover; 
+                object-position: center;
+                // background-repeat: no-repeat; 
+                // background-size: cover; 
+                // background-position: center;
+
+                @include phones {
+                    height: 93rem;
+                }
+
+            }
+
+            .carousel__cover {
+                @include flexbox(column, center, center);
+                width: 100%;
+                position: relative;
+
+                .carousel__content {
+                    @include flexbox(column, center, flex-start);
+                    width: 58%;
+                    margin-top: 2rem;
+
+                    @include phones {
+                        width: 85%;
+                    }
+
+                }
+
+                .carousel__title {
+                    width: 95.5%;
+                    padding: 1.875rem 1.875rem 2.1875rem 1.25rem;
+                    text-align: left;
+                    color: $whiteColor;
+                    background-color: $mainColor;
+                    font-size: clamp(1.5rem, 3vw, 2.5rem);
+                    font-weight: 700;
+
+                    @include phones {
+                        width: 94%;
+                        padding: 1.9375rem 1.4375rem;
+                        text-align: center;
+                        font-size: 4.4rem;
+                    }
+
+                }
+
+                .carousel__subtitle {
+                    width: 70%;
+                    max-width: 25rem;
+                    margin-top: -1.5625rem;
+                    text-align: left;
+                    color: $whiteColor;
+                    background: $secondariColor;
+                    line-height: 1.875rem;
+                    padding: 0.9375rem 1.4375rem;
+                    font-weight: 700;
+                    font-size: 1.25rem;
+
+                    @include phones {
+                        width: 94%;
+                        margin-top: 0;
+                        max-width: none;
+                        text-align: center;
+                        line-height: 2.875rem;
+                        padding: 2.5rem 1.4375rem;
+                        font-weight: 600;
+                        font-size: 2.4rem;
+                    }
+
+                }
+
+            }
+
+            .carousel__plane {
+                position: absolute;
+                top: 1%;
+                right: 0.2%;
+                transform: translate(0%, -1%);
+                width: 45%;
+                min-width: 34.375rem;
+                height: auto;
+
+                @include phones {
+                width: 195%;
+                min-width: none;
+                top: 0;
+                right: 0;
+                left: -95%;
+                transform: translate(0%, 60%);
+                }
+
+            }
+
+        }
+
+    }
+
+    .description {
+        @include flexbox(row, center, center);
+        width: 96%; 
+        height: auto;
+        padding: 2%;
+
+        .description__container {
+            @include flexbox(row, center, center);
+            width: 60%; 
+            gap:10%;
+
+            @include phones {
+                width: 85%; 
+                height: auto;
+                flex-direction: column-reverse;
+            }
+
+            .description__info {
+                width: 50%;
+                min-width: 22.1875rem;
+
+                @include phones {
+                    width: 100%;
+                    text-align: center;
+                }
+
+                .description__title {
+                    font-size: 2rem; 
+                    font-weight: 700; 
+                    line-height: 2.5rem; 
+                    letter-spacing: 0; 
+                    color: $mainColor;
+
+                    @include phones {
+                        font-size: 3.5rem;
+                        font-weight: 600;
+                        line-height: 5rem;
+                    }
+
+                }
+
+                .description__text {
+                    font-size: 1.25rem; 
+                    color: $secondariColor; 
+                    padding-top: 0.75rem; 
+                    font-weight: 700; 
+                    line-height: 1.25rem; 
+                    letter-spacing: 0.0125rem;
+
+                    @include phones {
+                        font-size: 3rem;
+                        padding-top: 2rem;
+                        font-weight: 600;
+                        line-height: 3rem;
+                    }
+
+                }
+
+                .description__list {
+                    padding-left: 2.125rem; 
+                    font-size: 1.25rem; 
+                    line-height: 1.875rem; 
+                    color: $mainColor; 
+                    padding-top: 0.75rem;
+
+                    @include phones {
+                        font-size: 3rem;
+                        padding-top: 2rem;
+                        padding-left: 6rem;
+                        line-height: 4rem;
+                        text-align: left;
+                    }
+
+                }
+
+            }
+
+            .description__image {
+                width: 30%;  
+                min-width: 18.75rem;
+
+                @include phones {
+                    min-width: 100%;
+                }
+
+            }
+
+        }
+
+    }
+
+    /* Register */
+
+    .register {
+        @include flexbox(row, center, center);
+        width: 100%; 
+        margin-bottom: 2.1875rem; 
+
+        .register__container {
+            width: 55%;
+            background: $secondariColor;
+            padding: 3rem;
+
+            @include phones {
+                width: 80%;
+            }
+
+            .register__form {
+                width: 100%;
+                color: $whiteColor;
+
+                .register__fields {
+                    @include flexbox(column, center, center);
+                    gap: 1.25rem;
+                    width: 100%;
+
+                    .register__field {
+                        background: #ddd23b;
+                        position: relative;
+                        width: 100%;
+                    }
+
+                    .register__input--clickable {
+                        cursor: pointer;
+                    }
+
+                    .register__input {
+                        width: 100%;
+                        border: none;
+                        position: relative;
+                        background-color: $secondariColor; 
+                        box-shadow: none;
+                        height: 2.5rem;
+                        font-weight: 700;
+                        border-radius: 0;
+                        color: $whiteColor;
+                        border-bottom: 1px solid $whiteColor;
+                        font-size: 0.875rem;
+                        outline: none;
+
+                        @include phones {
+                            height: 8rem;
+                            font-size: 2rem;
+                        }
+
+                    }
+
+                    input::placeholder {
+                        color: $whiteColor;
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+    /* Guides */
+
+    .guides-container {
+        width: 100%;
+
+        .summary__cards {
+            @include flexbox(row, center, center);
+            flex-wrap: wrap;
+            margin: 0rem 3.75rem 2.1875rem 3.75rem;
+
+            @include phones {
+                flex-direction: column
+            }
+
+        }
+
+        .summary__card {
+            @include flexbox(column, center, center);
+            width: 15%;
+            padding: 2.5rem 1.875rem;
+            gap: 1.4375rem;
+            background-color: #b2b2b2;
+
+            @include phones {
+                width: 85%;
+                height: 50rem;
+                padding: 3rem;
+                gap: 5rem;
+            }
+
+            .summary__list {
+                align-content: center;
+                align-items: center;
+                text-align: center;
+                padding: 0.9375rem;
+                height: 9.375rem;
+                text-decoration: none;
+                font-size: 1.375rem;
+                font-weight: 700;
+                line-height: 2.375rem;
+                letter-spacing: 0.0125rem;
+
+                @include phones {
+                    padding: 1rem;
+                    font-size: 3.5;
+                    line-height: 5rem;
+                }
+
+                .summary__text {
+                    font-size: 2rem;
+                    color: #fff;
+
+                    @include phones {
+                        font-size: 3.5rem;
+                        text-wrap: nowrap;
+                    }
+
+                }
+
+            }
+
+            .summary__arrow {
+                text-align: center;
+
+                .summary__icon {
+
+                    @include phones {
+                        width: 5rem;
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+    /* List/Table */
+
+        .table {
+        width: 60%;
+        margin: 3rem auto;
+        border-collapse: collapse;
+        background-color: $secondariColor; 
+        border: 0.125rem solid $whiteColor;
+        color: $mainColor;
+
+        @include phones {
+            width: 90%;
+            font-size: 1.5rem;
+        }
+
+        .table__header {
+            background-color: $secondariColor; 
+        }
+
+        th, td {
+            border: 0.125rem solid $whiteColor;
+            padding: 0.625rem 0.9375rem;
+            text-align: center;
+
+            .table__cell-actions {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+            }
+        }
+
+    }
+
+}
+
+/* Footer */
+
+footer {
+    grid-column: 1/3;
+
+    .footer__section{
+        background-color: $secondariColor; 
+        color: $whiteColor; 
+        padding: 1rem 0;
+
+        .footer__content {
+            width: 100%;
+
+            .footer__links {
+                @include flexbox(row, center, center);
+                flex-wrap: wrap;
+                gap: 6.875rem;
+
+                @include phones {
+                    flex-direction: column;
+                    gap: 2rem;
+                    padding: 2rem;
+                }
+
+                .footer__link {
+                    font-size: 0.875rem; 
+                    font-weight: 700; 
+                    line-height: 1.375rem; 
+                    letter-spacing: 0.0125rem;
+                    text-decoration: none;
+                    color: $whiteColor;
+
+                    @include phones {
+                        font-size: 1.5rem;
+                    }
+                    
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
